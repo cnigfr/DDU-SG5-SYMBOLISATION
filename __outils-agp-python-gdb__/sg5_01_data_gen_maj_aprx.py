@@ -1,15 +1,15 @@
 #-------------------------------------------------------------------------------
-# Name:        sg5_data_gen.py
+# Name:        sg5_01_data_gen_maj_aprx.py
 # Purpose:     Création de la géodatabase fichier des données pour les planches contacts du SG5
 #
 # Author:      nicolas.kulpinski omiplu.mikkrogeo.com
 #
 # Created:     13/06/2025
-# Modified:    27/11/2026
+# Modified:    01/12/2026
 # Copyright:   (c) n.kulpinski 2025
 # Licence:     GPL
+# coding:      UTF8
 #-------------------------------------------------------------------------------
-# coding: UTF8
 # import system modules
 import arcpy, os, datetime, sys
 from arcpy import env
@@ -1471,7 +1471,7 @@ print(f"Creation de la couche {sup_carreau} en cours")
 arcpy.management.CreateFeatureclass(gdb, sup_carreau, "POLYGON", "", "DISABLED", "DISABLED", prj)
 fields = [["typesup", "TEXT", "Type de la SUP", 10],
 ["lib_sup", "TEXT", "Libellé de la SUP", 250],
-["symb_sup", "TEXT", "code symbole surfacique", 40],
+["symb_sup", "TEXT", "code symbole surfacique", 80],
 ["d_symb_sup", "TEXT", "description symbole surfacique", 1500],
 ["blanc", "TEXT", "Carreau blanc ou pas", 10],
 ["application", "TEXT", "liste des symboles communs", 350],
@@ -1483,9 +1483,18 @@ print(f"Creation de la couche {sup_ass} en cours")
 arcpy.management.CreateFeatureclass(gdb, sup_ass, "POLYGON", "", "DISABLED", "DISABLED", prj)
 fields = [["typesup", "TEXT", "Type de la SUP", 10],
 ["lib_sup", "TEXT", "Libellé de la SUP", 250],
-["SYMBOLE", "TEXT", "code symbole surfacique", 40],
+["SYMBOLE", "TEXT", "code symbole surfacique", 80],
 ["etiquette", "TEXT", "Etiquette", 80]]
 arcpy.management.AddFields(sup_ass,fields)
+
+SIMPLISUP = "SIMPLISUP"
+print(f"Creation de la couche {SIMPLISUP} en cours")
+arcpy.management.CreateFeatureclass(gdb, SIMPLISUP, "POLYGON", "", "DISABLED", "DISABLED", prj)
+fields = [["typesup", "TEXT", "Type de la SUP", 10],
+["lib_sup", "TEXT", "Libellé de la SUP", 250],
+["SYMBOLE", "TEXT", "code symbole surfacique", 80],
+["etiquette", "TEXT", "Etiquette", 80]]
+arcpy.management.AddFields(SIMPLISUP,fields)
 
 ######### initialisation des coordonnées
 
@@ -1577,9 +1586,90 @@ while ligne!='' : # soit tant que la ligne n'est pas vide
     ligne= f.readline()  #valeur de la ligne suivante
 
 f.close()
+
+######### initialisation des coordonnées
+
+x0 = 620000
+x = x0
+y = 6600000
+k = 1
+l = 0
+
+######### ouverture et lecture du fichier          
+f=open(grille_sup_csv,'r')  
+entete = f.readline().rstrip('\n\r')# Lit l'en-tete
+entete_separee = entete.split(";")
+ligne= f.readline()  #soit f le pointeur vers votre fichier csv,
+while ligne!='' : # soit tant que la ligne n'est pas vide
+    ligne = ligne.replace("\n","")
+    ligne_separee = ligne.split(";") # entre guillemet le separateur ici un ;
+    #couche de base    
+    typesup = ligne_separee [0]
+    lib_sup = ligne_separee [1] 
+    symb_sup = ligne_separee [2] 
+    d_symb_sup = ligne_separee [3]  
+    etiquette = ligne_separee [4]
+    classement = ligne_separee [5]
+    application = ligne_separee [6]
+    print(f"#"*20)
+    print(f"SUP TOTAL--> {symb_sup}") 
+    w = k + l
+
+    cursor = arcpy.da.InsertCursor(SIMPLISUP,["SHAPE@","typesup","lib_sup","SYMBOLE","etiquette"])
+    carreau = arcpy.Array([arcpy.Point(x+17, y),
+    arcpy.Point(x+9, y+1),
+    arcpy.Point(x+1, y+11),
+    arcpy.Point(x, y+43),
+    arcpy.Point(x+7, y+45),
+    arcpy.Point(x+9, y+44),
+    arcpy.Point(x+13, y+38),
+    arcpy.Point(x+18, y+36),
+    arcpy.Point(x+22, y+35),
+    arcpy.Point(x+24, y+36),
+    arcpy.Point(x+26, y+38),
+    arcpy.Point(x+27, y+40),
+    arcpy.Point(x+25, y+45),
+    arcpy.Point(x+22, y+49),
+    arcpy.Point(x+21, y+55),
+    arcpy.Point(x+23, y+57),
+    arcpy.Point(x+27, y+56),
+    arcpy.Point(x+37, y+55),
+    arcpy.Point(x+46, y+52),
+    arcpy.Point(x+51, y+46),
+    arcpy.Point(x+53, y+40),
+    arcpy.Point(x+52, y+35),
+    arcpy.Point(x+54, y+25),
+    arcpy.Point(x+57, y+22),
+    arcpy.Point(x+59, y+12),
+    arcpy.Point(x+56, y+9),
+    arcpy.Point(x+47, y+7),
+    arcpy.Point(x+42, y+8),
+    arcpy.Point(x+29, y+12),
+    arcpy.Point(x+26, y+10),
+    arcpy.Point(x+24, y+4),
+    arcpy.Point(x+20, y+1)])
+    polygon = arcpy.Polygon(carreau, spatial_reference)
+    cursor.insertRow([polygon,typesup,lib_sup,symb_sup,symb_sup])   
+
+    
+    x = x0 + 90 * (k % m)
+    if k % m == 0:
+        print(f"/////////////SAUT DE LIGNE/////////")
+        y = y - 90 #* (k % m)
+        l = l + 1
+    k = (k + 1) % m
+    
+    if k == 0 :
+        k = m
+            
+        
+    ligne= f.readline()  #valeur de la ligne suivante
+
+f.close()
 #pas du tout correct mais c'est pour contrer le bug de la dernière ligne de code qui ne s'effectue pas et je ne sais pas pourquoi ???
 #mais comme ca ca marche
-cursor = arcpy.da.InsertCursor(sup_ass,["SHAPE@","typesup","lib_sup","SYMBOLE","etiquette"])
+
+cursor = arcpy.da.InsertCursor(SIMPLISUP,["SHAPE@","typesup","lib_sup","SYMBOLE","etiquette"])
 carreau = arcpy.Array([arcpy.Point(x+17, y),
 arcpy.Point(x+9, y+1),
 arcpy.Point(x+1, y+11),
@@ -1613,7 +1703,7 @@ arcpy.Point(x+26, y+10),
 arcpy.Point(x+24, y+4),
 arcpy.Point(x+20, y+1)])
 polygon = arcpy.Polygon(carreau, spatial_reference)
-cursor.insertRow([polygon,typesup,lib_sup,symb_sup,etiquette])  
+cursor.insertRow([polygon,typesup,lib_sup,symb_sup,symb_sup])  
 
 
 aprx = arcpy.mp.ArcGISProject(aprx_path)
