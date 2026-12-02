@@ -5,7 +5,7 @@
 # Author:      nicolas.kulpinski omiplu.mikkrogeo.com
 #
 # Created:     06/08/2025
-# Modified:    17/12/2025
+# Modified:    02/12/2026
 # Copyright:   (c) n.kulpinski 2025
 # Licence:     GPL
 #-------------------------------------------------------------------------------
@@ -57,6 +57,27 @@ for m in aprx.listMaps():
         if lyr.name == "plu_inf_s" :
             print("appariement de la symbologie avec le champ SYMBOLE")
             arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
+        if lyr.name == "PLU_ZONE_URBA" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
+        if lyr.name == "PLU_PRESCRIPTION_PCT" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
+        if lyr.name == "PLU_PRESCRIPTION_LIN" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
+        if lyr.name == "PLU_PRESCRIPTION_SURF" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
+        if lyr.name == "PLU_INFO_PCT" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
+        if lyr.name == "PLU_INFO_LIN" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
+        if lyr.name == "PLU_INFO_SURF" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", plu_stylx)
         if lyr.name == "psmv_zone_urba" :
             print("appariement de la symbologie avec le champ SYMBOLE")
             arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
@@ -78,7 +99,31 @@ for m in aprx.listMaps():
         if lyr.name == "psmv_inf_s" :
             print("appariement de la symbologie avec le champ SYMBOLE")
             arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
+        if lyr.name == "PSMV_ZONE_URBA" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
+        if lyr.name == "PSMV_PRESCRIPTION_PCT" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
+        if lyr.name == "PSMV_PRESCRIPTION_LIN" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
+        if lyr.name == "PSMV_PRESCRIPTION_SURF" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
+        if lyr.name == "PSMV_INFO_PCT" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
+        if lyr.name == "PSMV_INFO_LIN" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
+        if lyr.name == "PSMV_INFO_SURF" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", psmv_stylx)
         if lyr.name == "sup_ass" :
+            print("appariement de la symbologie avec le champ SYMBOLE")
+            arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", sup_stylx)
+        if lyr.name == "SIMPLISUP" :
             print("appariement de la symbologie avec le champ SYMBOLE")
             arcpy.management.MatchLayerSymbologyToAStyle(lyr, "SYMBOLE", sup_stylx)
 
